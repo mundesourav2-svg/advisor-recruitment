@@ -1,0 +1,13 @@
+# Hosting on Render. Starts in simulated mode, which needs no Hunar key.
+# For live mode, add HUNAR_API_KEY, LIVE_NUMBERS and PUBLIC_BASE_URL in Render's Environment page, never here.
+services:
+  - type: web
+    name: advisor-recruitment
+    runtime: docker
+    plan: free            # storage is wiped on restart; use a paid plan with a disk, or Postgres, for real use
+    healthCheckPath: /healthz
+    envVars:
+      - key: HUNAR_MODE
+        value: simulated
+      - key: APP_PASSWORD
+        generateValue: true
